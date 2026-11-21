@@ -136,7 +136,22 @@
       }
     </script>
     <link rel="stylesheet" href="../styles.css?v=budget-20261011">
-  </head>
+    <style>
+      .ads-calculator-page .calculator-stage { padding: clamp(2.5rem, 5vw, 5rem) 1rem 4rem; background: radial-gradient(ellipse at 50% 0%, rgba(20, 94, 255, .18), transparent 55%); }
+      .ads-calculator-page .calculator-intro { max-width: 780px; margin: 0 auto 2rem; text-align: center; }
+      .ads-calculator-page .calculator-intro h1 { margin: .5rem 0 1rem; font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1.08; }
+      .ads-calculator-page .calculator-intro p:not(.eyebrow) { max-width: 670px; margin: .75rem auto; }
+      .ads-calculator-page .calculator-intro .calculator-trust { color: #a9c7ff; font-weight: 700; }
+      .ads-calculator-page .calculator-section { width: min(100%, 1180px); margin: 0 auto; padding: 0; }
+      .ads-calculator-page .ads-calculator-shell { align-items: start; }
+      .ads-calculator-page .ads-calculator-form { border: 1px solid rgba(83, 145, 255, .75); box-shadow: 0 18px 65px rgba(20, 94, 255, .16); }
+      .ads-calculator-page .calculator-form-heading { grid-column: 1 / -1; margin-bottom: .25rem; }
+      .ads-calculator-page .calculator-form-heading h2 { margin: 0 0 .35rem; font-size: clamp(1.5rem, 2.5vw, 2rem); }
+      .ads-calculator-page .calculator-form-heading p { margin: 0; }
+      .ads-calculator-page .calculator-submit { min-height: 56px; font-size: 1.05rem; }
+      @media (max-width: 700px) { .ads-calculator-page .calculator-stage { padding: 2.25rem 1rem 3rem; } .ads-calculator-page .calculator-intro { margin-bottom: 1.5rem; } }
+    </style>
+  <link rel="stylesheet" href="/assets/ads-evidence.css?v=20261121"></head>
   <body class="inner-page ads-calculator-page">
     <img class="ai-robot global-robot" src="../assets/wtb-ai-robot-cutout.png" alt="WTB AI robot assistant" aria-hidden="true" decoding="async" loading="lazy">
     <header class="site-header" aria-label="Primary navigation">
@@ -153,34 +168,18 @@
     </header>
 
     <main id="top">
-      <section class="tool-hero">
-        <div class="section-shell tool-hero-grid">
-          <div class="tool-hero-copy reveal">
-            <p class="eyebrow">Free Nigerian ads tool</p>
-            <h1>Free Ads Budget Calculator for Nigeria</h1>
-            <p>Estimate how far your Meta Ads, Google Ads, TikTok Ads, or mixed campaign budget may go before your business spends a naira.</p>
-            <p>Use it to plan spend, then check whether the possible cost per enquiry or order makes sense for your business. The starting rates are illustrative, not current auction quotes; your own campaign data makes the answer more useful.</p>
-            <div class="page-actions">
-              <a class="button" href="#calculator">Calculate my budget</a>
-              <a class="button button-ghost" href="../google-ads-expert-lagos/">Talk to an ads expert</a>
-              <button class="button button-ghost" type="button" data-share-calculator>Share calculator</button>
-            </div>
-          </div>
-          <div class="tool-hero-visual reveal" aria-label="Campaign estimate dashboard preview">
-            <img src="../assets/wtb-visual-blog-ads-choice-human.jpg" alt="Nigerian marketing team reviewing ad campaign performance, budget planning, and audience dashboards in a Lagos office" decoding="async">
-          </div>
+      <div class="calculator-stage">
+        <div class="calculator-intro">
+          <p class="eyebrow">Free Nigerian ads tool</p>
+          <h1>Free Ads Budget Calculator for Nigeria</h1>
+          <p>See how far your Meta, Google or TikTok ad budget could go, and whether the estimated cost makes sense for your business.</p>
+          <p class="calculator-trust">Your estimate is free and does not require an email.</p>
+          <p>Estimates are illustrative, not guaranteed results. Add your own campaign figures for a more useful plan.</p>
         </div>
-      </section>
-
-      <section id="calculator" class="section-shell calculator-section">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Plan before spending</p>
-          <h2>Estimate clicks, possible enquiries, and budget fit.</h2>
-            <p>Your estimate is free and does not require an email. Use it as a planning guide, not a guarantee of exact ad results.</p>
-        </div>
-
+      <section id="calculator" class="section-shell calculator-section" aria-label="Ads budget calculator">
         <div class="ads-calculator-shell">
           <form id="adsBudgetForm" class="ads-calculator-form reveal">
+            <div class="calculator-form-heading"><h2>Plan your ad budget</h2><p>Tell us about your campaign to see your estimate.</p></div>
             <label><span>Business type</span><select name="industry" required>
               <option value="ecommerce">Ecommerce or skincare brand</option>
               <option value="real_estate">Real estate</option>
@@ -304,6 +303,7 @@
           </aside>
         </div>
       </section>
+      </div>
 
       <section class="content-section section-shell">
         <div class="answer-panel reveal">
@@ -437,7 +437,7 @@
           <a class="button" href="../contact/">Send us a brief</a>
         </div>
       </section>
-    </main>
+    <section class="ads-evidence" aria-label="Examples of client Meta Ads results"><div class="ads-evidence-inner"><p class="eyebrow">Real campaign snapshots</p><h2>See examples of our Meta Ads work</h2><p class="ads-evidence-intro">These screenshots show results from client Facebook and Instagram campaigns. Tap an image to see it larger.</p><div class="ads-evidence-grid"><figure class="ads-evidence-card"><a class="ads-evidence-frame" href="/assets/meta-ads-profile-visits.png" target="_blank" rel="noopener noreferrer" aria-label="Open screenshot: Meta Ads results showing Instagram profile visits and landing page views"><img src="/assets/meta-ads-profile-visits.png" alt="Meta Ads results showing Instagram profile visits and landing page views" loading="lazy" decoding="async"></a><figcaption><strong>Profile visits and landing page views</strong>This campaign screenshot shows 6,851 Instagram profile visits and 310 landing page views.</figcaption></figure><figure class="ads-evidence-card"><a class="ads-evidence-frame" href="/assets/meta-ads-client-results.png" target="_blank" rel="noopener noreferrer" aria-label="Open screenshot: Meta Ads results showing website schedules and website leads"><img src="/assets/meta-ads-client-results.png" alt="Meta Ads results showing website schedules and website leads" loading="lazy" decoding="async"></a><figcaption><strong>Website leads and schedules</strong>This campaign screenshot shows 78 website leads and 64 website schedules.</figcaption></figure></div><p class="ads-evidence-note">These are snapshots of different campaign results, not verified sales, lead quality, cost per lead or a guarantee of future performance.</p><a class="button" href="https://wa.me/2348097585489?text=Hello%20WTB%2C%20I%20would%20like%20help%20with%20my%20ad%20campaign." target="_blank" rel="noopener noreferrer">Discuss your campaign on WhatsApp</a></div></section></main>
 
     <a class="floating-whatsapp" href="https://wa.me/2348097585489?text=Hello%20WTB%2C%20I%20used%20the%20ads%20budget%20calculator%20and%20want%20campaign%20support." target="_blank" rel="noopener noreferrer" aria-label="Chat with WTB on WhatsApp"><span>Chat with us</span></a>
 
