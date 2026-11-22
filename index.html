@@ -36,7 +36,9 @@
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <link rel="preload" as="image" href="assets/wtb-ai-marketing-hero.jpg" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/wtb-hero-mobile.webp" type="image/webp" media="(max-width: 680px)" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/wtb-hero-desktop.webp" type="image/webp" media="(min-width: 681px)" fetchpriority="high">
+    <link rel="preload" as="font" href="/assets/fonts/bricolage-latin.woff2?v=wolexz-type-20261107b" type="font/woff2" crossorigin>
     <meta name="theme-color" content="#145eff">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-5TNS1X06JM"></script>
@@ -200,7 +202,7 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="styles.css?v=wolexz-type-20261107b">
+    <link rel="stylesheet" href="styles.css?v=wolexz-type-mobile-perf-20261122">
   </head>
   <body>
     <img class="ai-robot global-robot" src="assets/wtb-ai-robot-cutout.png" alt="WTB AI robot assistant" aria-hidden="true" decoding="async" loading="lazy">
@@ -235,7 +237,11 @@
 
     <main id="top">
       <section class="hero">
-        <video class="hero-video" autoplay muted loop playsinline preload="none" poster="assets/wtb-ai-marketing-hero.jpg" aria-label="AI-powered marketing motion background">
+        <picture class="hero-poster" aria-hidden="true">
+          <source media="(max-width: 680px)" srcset="assets/wtb-hero-mobile.webp" type="image/webp">
+          <img src="assets/wtb-hero-desktop.webp" alt="" width="1600" height="773" fetchpriority="high" decoding="async">
+        </picture>
+        <video class="hero-video" autoplay muted loop playsinline preload="none" aria-label="AI-powered marketing motion background">
           <source data-src="assets/hero-motion.mp4" type="video/mp4">
         </video>
         <div class="hero-overlay"></div>

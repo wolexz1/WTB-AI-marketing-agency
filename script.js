@@ -579,6 +579,7 @@ const navToggle = document.querySelector(".nav-toggle");
 const navLinks = document.querySelector(".nav-links");
 const heroVideo = document.querySelector(".hero-video");
 const motionAllowed = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const desktopHeroMotion = window.matchMedia("(min-width: 681px)");
 const renderContentImmediately = true;
 
 if (motionAllowed) {
@@ -617,7 +618,8 @@ const loadHeroVideo = () => {
   heroVideo.play().catch(() => {});
 };
 
-if (heroVideo && motionAllowed) {
+if (heroVideo && motionAllowed && desktopHeroMotion.matches) {
+  heroVideo.addEventListener("playing", () => heroVideo.classList.add("is-ready"), { once: true });
   window.addEventListener("load", () => {
     window.setTimeout(loadHeroVideo, 1200);
   }, { once: true });
