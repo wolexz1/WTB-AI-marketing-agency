@@ -59,9 +59,15 @@ test("every relevant WhatsApp and AI-agent article links to the guide", () => {
 
 test("discovery files expose the canonical guide URL", () => {
   assert.match(read("robots.txt"), /Sitemap: https:\/\/wtbaimarketing\.com\/sitemap\.xml/);
-  assert.match(read("sitemap.xml"), /<loc>https:\/\/wtbaimarketing\.com\/whatsapp-ai-guides\/<\/loc>\s*<lastmod>2026-10-03<\/lastmod>/);
+  assert.match(read("sitemap.xml"), /<loc>https:\/\/wtbaimarketing\.com\/whatsapp-ai-guides\/<\/loc>\s*<lastmod>2026-11-30<\/lastmod>/);
   assert.match(read("llms.txt"), /## WhatsApp AI Guides for Nigerian Businesses/);
   assert.match(read("markdown-mirror.md"), /## WhatsApp AI Guides for Nigerian Businesses/);
+});
+
+test("guide explains regional availability and additional costs", () => {
+  assert.match(guidePage, /WhatsApp AI Setup Guide for Nigeria &amp; Africa/);
+  assert.match(guidePage, /Check feature availability, eligibility and payment options for your country and account before buying/);
+  assert.match(guidePage, /not software, a done-for-you setup or ongoing messaging charges/);
 });
 
 test("conversion actions use the compact sticky bar and direct checkout", () => {
