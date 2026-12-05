@@ -1581,11 +1581,55 @@ adsCalculatorShareButtons.forEach((button) => {
   });
 });
 
-adsEstimateLeadForm?.addEventListener("submit", () => {
-  renderAdsEstimate();
+const adsReviewTrigger = document.querySelector("[data-ads-review]");
+const adsLeadSection = document.querySelector("#ads-lead");
+const adsLeadCard = adsLeadSection?.querySelector(".ads-lead-card");
 
+adsReviewTrigger?.addEventListener("click", (event) => {
+  if (!adsLeadCard || typeof HTMLDialogElement === "undefined") return;
+  event.preventDefault();
+  let dialog = document.querySelector("#adsReviewDialog");
+  if (!dialog) {
+    dialog = document.createElement("dialog");
+    dialog.id = "adsReviewDialog";
+    dialog.setAttribute("aria-label", "Request an ads budget review");
+    dialog.style.cssText = "width:min(94vw,850px);max-height:90vh;overflow:auto;padding:1rem;border:1px solid #4b5563;border-radius:16px;background:#15191d;color:#fff";
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "button button-ghost";
+    close.textContent = "Close";
+    close.addEventListener("click", () => dialog.close());
+    dialog.append(close);
+    document.body.append(dialog);
+    dialog.addEventListener("close", () => {
+      adsLeadSection.append(adsLeadCard);
+      adsReviewTrigger.focus();
+    });
+  }
+  dialog.append(adsLeadCard);
+  dialog.showModal();
+});
+
+adsEstimateLeadForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  renderAdsEstimate();
+  const submit = adsEstimateLeadForm.querySelector('button[type="submit"]');
+  if (submit) submit.disabled = true;
   if (adsEstimateNote) {
     adsEstimateNote.textContent = "Sending your estimate and campaign details securely now.";
+  }
+  try {
+    const response = await fetch(adsEstimateLeadForm.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(adsEstimateLeadForm) });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.success) throw new Error(result.message || "Please try again or contact us on WhatsApp.");
+    adsEstimateLeadForm.reset();
+    if (adsEstimateNote) adsEstimateNote.textContent = "Thank you. Your request has been sent. Our team will get back to you.";
+    trackAnalyticsEvent("form_submit_success", { form_type: "ads_budget_review", source_path: window.location.pathname });
+    trackAnalyticsEvent("generate_lead", { lead_type: "ads_budget_review", source_path: window.location.pathname });
+  } catch (error) {
+    if (adsEstimateNote) adsEstimateNote.textContent = error.message || "We could not send your request. Please try again or use WhatsApp.";
+  } finally {
+    if (submit) submit.disabled = false;
   }
 });
 
