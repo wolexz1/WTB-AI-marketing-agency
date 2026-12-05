@@ -122,6 +122,25 @@ setupCompactBriefServiceOptions();
 
 setupTestimonialSlider();
 
+const setupHolidayHeader = () => {
+  const now = new Date();
+  const month = now.getMonth();
+  const day = now.getDate();
+  if (month !== 11 && !(month === 0 && day <= 6)) return;
+
+  const brand = document.querySelector('.site-header .brand-lockup');
+  if (!brand || brand.querySelector('.holiday-hat')) return;
+
+  const hat = document.createElement('span');
+  hat.className = 'holiday-hat';
+  hat.setAttribute('aria-hidden', 'true');
+  hat.appendChild(document.createElement('i'));
+  brand.appendChild(hat);
+  document.documentElement.classList.add('wtb-holiday');
+};
+
+setupHolidayHeader();
+
 const createPageLoader = () => {
   if (window.__wtbPageLoaderReady) return;
   window.__wtbPageLoaderReady = true;

@@ -1,4 +1,17 @@
 (() => {
+  const now = new Date();
+  if (now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6)) {
+    const brand = document.querySelector('.site-head .brand');
+    if (brand) {
+      const hat = document.createElement('span');
+      hat.className = 'holiday-hat';
+      hat.setAttribute('aria-hidden', 'true');
+      hat.appendChild(document.createElement('i'));
+      brand.appendChild(hat);
+      document.documentElement.classList.add('wtb-holiday');
+    }
+  }
+
   const money = new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 });
   const products = {
     "growth-engine": { name: "WhatsApp AI Growth Engine", price: 10500, promise: "Keep your business responsive and protect buying opportunities while you sleep, travel or focus elsewhere. Build a WhatsApp sales and service system that answers from approved business information, qualifies serious buyers, recommends the right next step and brings in your team when human judgement matters." },

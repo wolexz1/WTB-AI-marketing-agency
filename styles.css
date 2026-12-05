@@ -477,6 +477,87 @@ a {
   font-size: 0.72rem;
 }
 
+.wtb-holiday .site-header::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: 10px;
+  left: 10px;
+  height: 8px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 8px 4px, #d63332 0 3px, transparent 3.5px),
+    radial-gradient(circle at 26px 4px, #e7ae20 0 3px, transparent 3.5px),
+    radial-gradient(circle at 44px 4px, #18806b 0 3px, transparent 3.5px),
+    radial-gradient(circle at 62px 4px, #2869c7 0 3px, transparent 3.5px);
+  background-size: 72px 8px;
+  background-repeat: repeat-x;
+  opacity: 0.9;
+  animation: holiday-lights 4s ease-in-out infinite alternate;
+}
+
+.wtb-holiday .site-header .brand-lockup {
+  position: relative;
+}
+
+.wtb-holiday .site-header .holiday-hat {
+  position: absolute;
+  z-index: 1;
+  top: -14px;
+  left: 2px;
+  display: block;
+  width: 41px;
+  height: 33px;
+  pointer-events: none;
+  transform: rotate(-14deg);
+  transform-origin: 17px 27px;
+  filter: drop-shadow(0 2px 2px rgba(21, 23, 28, 0.22));
+}
+
+.wtb-holiday .holiday-hat::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 6px;
+  width: 30px;
+  height: 27px;
+  background: #cf272d;
+  clip-path: polygon(5% 91%, 29% 28%, 59% 1%, 95% 30%, 75% 29%, 66% 91%);
+}
+
+.wtb-holiday .holiday-hat::after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  left: 3px;
+  width: 37px;
+  height: 9px;
+  border-radius: 6px;
+  background: #fffdf8;
+  box-shadow: inset 0 -2px 0 #d7dde0;
+}
+
+.wtb-holiday .holiday-hat i {
+  position: absolute;
+  z-index: 1;
+  top: 4px;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fffdf8;
+  box-shadow: inset -1px -2px 0 #d7dde0;
+}
+
+@keyframes holiday-lights {
+  from { opacity: 0.67; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wtb-holiday .site-header::before { animation: none; }
+}
+
 .nav-links {
   display: flex;
   align-items: center;

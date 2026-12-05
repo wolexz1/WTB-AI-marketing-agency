@@ -217,6 +217,15 @@ main section[id]{scroll-margin-top:120px}
 .sticky-buy>.button{flex:1 1 0;min-width:0;margin:0;white-space:normal}
 .sticky-buy>.button-whatsapp{justify-content:center;color:#071b0f}
 @media(prefers-reduced-motion:no-preference){.sticky-buy:not([hidden]){animation:stickyReveal .22s ease-out both}@keyframes stickyReveal{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}}
+
+.wtb-holiday .site-head::before{content:"";position:absolute;top:-3px;left:10px;right:10px;height:8px;pointer-events:none;background-image:radial-gradient(circle at 8px 4px,#d63332 0 3px,transparent 3.5px),radial-gradient(circle at 26px 4px,#e7ae20 0 3px,transparent 3.5px),radial-gradient(circle at 44px 4px,#18806b 0 3px,transparent 3.5px),radial-gradient(circle at 62px 4px,#2869c7 0 3px,transparent 3.5px);background-size:72px 8px;background-repeat:repeat-x;opacity:.9;animation:holiday-guide-lights 4s ease-in-out infinite alternate}
+.wtb-holiday .site-head .brand{position:relative}
+.wtb-holiday .site-head .holiday-hat{position:absolute;z-index:1;top:-14px;left:2px;display:block;width:41px;height:33px;pointer-events:none;transform:rotate(-14deg);transform-origin:17px 27px;filter:drop-shadow(0 2px 2px rgba(21,23,28,.22))}
+.wtb-holiday .holiday-hat::before{content:"";position:absolute;top:0;left:6px;width:30px;height:27px;background:#cf272d;clip-path:polygon(5% 91%,29% 28%,59% 1%,95% 30%,75% 29%,66% 91%)}
+.wtb-holiday .holiday-hat::after{content:"";position:absolute;bottom:1px;left:3px;width:37px;height:9px;border-radius:6px;background:#fffdf8;box-shadow:inset 0 -2px 0 #d7dde0}
+.wtb-holiday .holiday-hat i{position:absolute;z-index:1;top:4px;right:0;width:10px;height:10px;border-radius:50%;background:#fffdf8;box-shadow:inset -1px -2px 0 #d7dde0}
+@keyframes holiday-guide-lights{from{opacity:.67}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.wtb-holiday .site-head::before{animation:none}}
 @media(max-width:600px){
   .sticky-buy{bottom:max(8px,env(safe-area-inset-bottom));width:calc(100% - 16px);padding:6px}
   .sticky-buy>.button{width:auto;min-height:48px;padding:8px 9px;font-size:.72rem;line-height:1.15}
