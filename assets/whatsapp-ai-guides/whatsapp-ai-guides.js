@@ -9,6 +9,19 @@
       hat.appendChild(document.createElement('i'));
       brand.appendChild(hat);
       document.documentElement.classList.add('wtb-holiday');
+
+      if (now.getMonth() === 11 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        try {
+          if (!localStorage.getItem(`wtb-holiday-fireworks-${now.getFullYear()}`)) {
+            const script = document.createElement('script');
+            script.src = '/assets/holiday-fireworks.js?v=20261206';
+            script.async = true;
+            document.head.appendChild(script);
+          }
+        } catch {
+          // The decoration is optional when storage is unavailable.
+        }
+      }
     }
   }
 
