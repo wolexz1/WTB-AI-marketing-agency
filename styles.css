@@ -7259,3 +7259,9 @@ h2 {
   .blog-article-page .page-hero h1 { font-size: 2.45rem; line-height: 1.14; }
   h2 { font-size: 2.35rem; line-height: 1.16; }
 }
+ .search-visibility-illustration{padding:3rem 0}
+ .search-visibility-illustration-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);align-items:center;gap:2rem}
+ .search-visibility-illustration figure{margin:0;max-width:360px}
+ .search-visibility-illustration img{display:block;width:100%;height:auto;border-radius:16px}
+ .search-visibility-illustration figcaption,.search-visibility-illustration-note{font-size:.875rem;line-height:1.5}
+ @media(max-width:700px){.search-visibility-illustration-inner{grid-template-columns:1fr}.search-visibility-illustration figure{max-width:100%}.search-visibility-illustration{padding:2rem 0}}

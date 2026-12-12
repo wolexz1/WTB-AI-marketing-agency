@@ -1808,6 +1808,20 @@ const hydrateLatestBlogStrips = async () => {
 
 hydrateLatestBlogStrips();
 
+const searchVisibilityPath = window.location.pathname.toLowerCase();
+if (/^\/(?:seo-(?:agency|expert|pricing)-[^/]+|blog\/(?:[^/]*seo[^/]*|google-ai-search[^/]*|[^/]*ai-search[^/]*|why-website-not-ranking-google[^/]*))\/?$/.test(searchVisibilityPath)) {
+  const article = document.querySelector("main .article-body");
+  const sections = document.querySelectorAll("main > section");
+  const placement = article?.querySelectorAll("h2")[1] || sections[2];
+  if (placement) {
+    const visual = document.createElement("section");
+    visual.className = "search-visibility-illustration";
+    visual.setAttribute("aria-label", "How search visibility can look");
+    visual.innerHTML = '<div class="section-shell"><div class="search-visibility-illustration-inner"><div><p class="eyebrow">Search and AI discovery</p><h2>Can customers find your business when they search?</h2><p>Useful pages can appear in search results and sometimes be cited or mentioned in AI answers. We help businesses improve their content, technical foundations and route to an enquiry.</p><p class="search-visibility-illustration-note">Illustration based on an example search. Results and AI answers vary by query, location and time; placement is not guaranteed.</p></div><figure><img src="/assets/wtb-ai-search-visibility-illustration.jpg" alt="Illustration of a WTB search result and an AI overview mentioning the agency" width="800" height="999" loading="lazy" decoding="async"><figcaption>Example of search results and AI visibility, presented as an illustration.</figcaption></figure></div></div>';
+    placement.before(visual);
+  }
+}
+
 websiteBriefForm?.addEventListener("submit", (event) => {
   const pricing = updateWebsiteBriefPricing();
   const finalBudget = pricing?.baseValue ? formatNaira(pricing.finalTotal) : formatNaira(basicWebsitePrice);

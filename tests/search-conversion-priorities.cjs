@@ -4,7 +4,7 @@ const test = require('node:test');
 
 test('influencer page offers a direct in-page brief', () => {
   const html = fs.readFileSync('influencer-marketing-agency-nigeria/index.html', 'utf8');
-  assert.match(html, /<title>Influencer Marketing Agency Nigeria \| Creator Campaigns \| WTB<\/title>/);
+  assert.match(html, /<title>Influencer Marketing Agency in Nigeria \| Find Creators \| WTB<\/title>/);
   assert.match(html, /<button class="button brief-modal-trigger" type="button">Plan my influencer campaign<\/button>/);
 });
 
