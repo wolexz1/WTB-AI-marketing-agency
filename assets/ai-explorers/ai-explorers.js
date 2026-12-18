@@ -27,7 +27,33 @@
   let selectedProduct = "complete";
   let ctaLocation = "page";
   let previewIndex = 0;
+  let paystackLoading;
   const isInAppBrowser = /FB_IAB|FBAN|FBAV|Instagram|Line\/|wv\)|; wv|Twitter|TikTok|GSA\//i.test(navigator.userAgent);
+
+  const loadPaystack = () => {
+    if (window.PaystackPop || window.Paystack) return Promise.resolve();
+    if (paystackLoading) return paystackLoading;
+    paystackLoading = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      const timeout = window.setTimeout(() => fail(), 10000);
+      const fail = () => {
+        window.clearTimeout(timeout);
+        script.remove();
+        paystackLoading = null;
+        reject(new Error("Secure checkout is taking too long to load. Please try again or open this page in Chrome or Safari."));
+      };
+      script.src = "https://js.paystack.co/v2/inline.js";
+      script.async = true;
+      script.onload = () => {
+        window.clearTimeout(timeout);
+        if (window.PaystackPop || window.Paystack) resolve();
+        else fail();
+      };
+      script.onerror = fail;
+      document.head.append(script);
+    });
+    return paystackLoading;
+  };
 
   document.querySelector("#aiExplorersYear").textContent = String(new Date().getFullYear());
   const track = (event, product, extra = {}) => window.gtag?.("event", event, { product_name: products[product].name, value: products[product].price, currency: "NGN", ...extra });
@@ -72,6 +98,7 @@
     status.textContent = "";
     if (browserGuidance) browserGuidance.hidden = !isInAppBrowser;
     submit.disabled = false;
+    loadPaystack().catch(() => {});
     track("select_ai_explorers_product", selectedProduct, { cta_location: ctaLocation });
     trackZarazEvent("ai_explorers_checkout_form_opened", {
       product_id: selectedProduct,
@@ -188,9 +215,11 @@
       cta_location: ctaLocation,
     });
     try {
+      const checkoutScriptReady = loadPaystack().then(() => true, () => false);
       const response = await fetch("/api/ai-explorers/initialize", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ firstName, email, product: selectedProduct, ctaLocation }) });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.accessCode || !result.reference) throw new Error(result.message || "We could not prepare checkout. Please try again.");
+      if (!(await checkoutScriptReady)) throw new Error("Secure checkout could not load. Please try again or open this page in Chrome or Safari.");
       // Paystack's CDN currently exposes PaystackPop. Keep the fallback for
       // the documented V2 global so a future library update does not break checkout.
       const PaystackCheckout = window.PaystackPop || window.Paystack;
@@ -218,12 +247,13 @@
       });
       // Once Paystack is ready, remove our form so the payment window is the only focus.
       dialog?.close();
+      new PaystackCheckout().resumeTransaction(result.accessCode);
       form.reset();
       submit.disabled = false;
-      new PaystackCheckout().resumeTransaction(result.accessCode);
       pollForVerification(result.reference);
     } catch (error) {
       trackZarazEvent("ai_explorers_checkout_error", { product_id: selectedProduct, cta_location: ctaLocation });
+      if (dialog && !dialog.open) dialog.showModal();
       status.textContent = error.message || "We could not start checkout. Please try again.";
       submit.disabled = false;
     }
