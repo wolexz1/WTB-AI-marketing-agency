@@ -1,4 +1,7 @@
 # Pages that should stay out of search results.
+/blog/ai-video-marketing-nigeria-2027/index.html
+  X-Robots-Tag: noindex, follow
+
 /blog/ai-receptionist-cost-nigeria-2027/index.html
   X-Robots-Tag: noindex, follow
 

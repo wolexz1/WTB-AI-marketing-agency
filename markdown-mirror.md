@@ -520,3 +520,4 @@ Related research:
 - [WhatsApp AI lead generation for Nigerian businesses](https://wtbaimarketing.com/blog/whatsapp-ai-lead-generation-nigeria-2026/)
 - [How to automate WhatsApp leads in Nigeria](https://wtbaimarketing.com/blog/how-to-automate-whatsapp-leads-nigeria-2026/)
 - [Why Nigerian businesses lose WhatsApp leads](https://wtbaimarketing.com/blog/why-nigerian-businesses-lose-whatsapp-leads-2026/)
+- [AI video marketing in Nigeria](https://wtbaimarketing.com/blog/ai-video-marketing-nigeria-2027/) — Plan video ads and organic content around real customer problems, accurate claims and measurable actions.
