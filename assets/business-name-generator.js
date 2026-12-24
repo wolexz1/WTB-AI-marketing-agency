@@ -7,6 +7,11 @@
   const message = document.querySelector('#name-message');
   const copyNote = document.querySelector('#copy-note');
   const shortlist = new Set();
+  const launchPrompt = document.createElement('section');
+  launchPrompt.className = 'naming-picks';
+  launchPrompt.setAttribute('aria-label', 'Launch your business');
+  launchPrompt.innerHTML = '<h2>Found a name? Let’s get customers to remember it.</h2><p>WTB can help you turn your idea into a launch plan, website and marketing campaign that fits your goals and budget.</p><a class="button" href="../contact/">Discuss my business launch</a>';
+  document.querySelector('#name-picks').after(launchPrompt);
   let offset = 0;
   let names = [];
   const words = {modern: ['Nova','Spark','Nest','Flow','Bright','Pulse','Bloom','Wave'], warm: ['Kindred','Honey','Joy','Golden','Bloom','Sunny','Gather','Nook'], professional: ['Prime','Sterling','Summit','Pioneer','Anchor','Meridian','Crest','Noble']};
@@ -52,7 +57,7 @@
     message.textContent = 'These ideas are not checked for availability.';
   }
   form.addEventListener('submit', event => { event.preventDefault(); offset = 0; if (makeNames()) render(); });
-  document.querySelectorAll('.dark-cta a[href="../contact/"], .naming-launch a[href="../contact/"]').forEach(link => link.addEventListener('click', () => {
+  document.querySelectorAll('.dark-cta a[href="../contact/"], .naming-launch a[href="../contact/"], .naming-picks a[href="../contact/"]').forEach(link => link.addEventListener('click', () => {
     const brief = document.querySelector('#quickBriefForm textarea[name="message"]');
     if (brief && !brief.value.trim() && shortlist.size) brief.value = `My shortlisted business names: ${[...shortlist].join(', ')}. I would like help marketing my business.`;
   }));
