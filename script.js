@@ -59,10 +59,11 @@ const setupTestimonialSlider = () => {
 };
 
 const createBlogBriefModal = () => {
-  if (!document.body.classList.contains("blog-article-page") || document.querySelector("#briefModal")) return;
+  if (document.querySelector("#briefModal") || (!document.body.classList.contains("blog-article-page") && !document.querySelector(".brief-modal-trigger"))) return;
   const wrapper = document.createElement("div");
   wrapper.className = "brief-modal";
   wrapper.id = "briefModal";
+  wrapper.dataset.wtbAutoBrief = "true";
   wrapper.setAttribute("aria-hidden", "true");
   wrapper.innerHTML = `<div class="brief-modal-backdrop" data-modal-close></div>
     <section class="brief-modal-panel" role="dialog" aria-modal="true" aria-labelledby="briefModalTitle">
@@ -748,12 +749,13 @@ modalClosers.forEach((closer) => {
   closer.addEventListener("click", closeModal);
 });
 
-if (document.body.classList.contains("blog-article-page") && modal) {
+if (modal && (document.body.classList.contains("blog-article-page") || modal.dataset.wtbAutoBrief === "true")) {
   let lastBriefTrigger = null;
   document.addEventListener("click", (event) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const trigger = event.target.closest(".brief-modal-trigger");
     if (trigger) { lastBriefTrigger = trigger; return; }
+    if (!document.body.classList.contains("blog-article-page")) return;
     const link = event.target.closest("a[href]");
     if (!link) return;
     const destination = new URL(link.href, window.location.href);
@@ -788,8 +790,9 @@ if (document.body.classList.contains("blog-article-page") && modal) {
       if (!response.ok || !result.success) throw new Error(result.message || "Please try again or contact us on WhatsApp.");
       blogBriefForm.reset();
       note.textContent = "Thank you. Your brief has been sent and our team will get back to you.";
-      try { window.gtag?.("event", "form_submit_success", { form_type: "blog_quick_brief", source_path: window.location.pathname }); } catch {}
-      try { window.gtag?.("event", "generate_lead", { lead_type: "blog_quick_brief", source_path: window.location.pathname }); } catch {}
+      const briefType = window.location.pathname.startsWith("/blog/") ? "blog_quick_brief" : "service_quick_brief";
+      try { window.gtag?.("event", "form_submit_success", { form_type: briefType, source_path: window.location.pathname }); } catch {}
+      try { window.gtag?.("event", "generate_lead", { lead_type: briefType, source_path: window.location.pathname }); } catch {}
     } catch (error) {
       note.textContent = error.message || "We could not send your brief. Please try again or use WhatsApp.";
     } finally {
@@ -1835,3 +1838,4 @@ websiteBriefForm?.addEventListener("submit", (event) => {
 
   websiteBriefNote.textContent = `Sending your website brief securely now. Check your email after submission for payment details matching: ${finalBudget}.`;
 });
+
