@@ -25,4 +25,3 @@ test('public search paths retain their existing crawler preferences', () => {
   const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
   assert.match(sitemap, /https:\/\/wtbaimarketing\.com\/services\//);
 });
-
