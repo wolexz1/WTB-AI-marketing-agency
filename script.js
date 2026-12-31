@@ -71,7 +71,7 @@ const createBlogBriefModal = () => {
       <p class="eyebrow">Let's talk</p><h2 id="briefModalTitle">Tell us what you want to grow.</h2>
       <p>Share a few details and our team will get back to you.</p>
       <form id="quickBriefForm" class="brief-form compact-brief-form" action="/api/submit" method="POST">
-        <input type="hidden" name="_subject" value="New WTB blog enquiry">
+        <input type="hidden" name="_subject" value="New WTB website enquiry">
         <input type="hidden" name="source_page">
         <input type="text" name="_honey" class="hidden-field" tabindex="-1" autocomplete="off">
         <label><span>Your name</span><input name="name" autocomplete="name" required></label>
